@@ -1,8 +1,10 @@
 Có thể dùng ma trận để biến đổi đối tượng 2D bằng chuỗi như thế này
+
 `#object {
     transform-origin: 0 0;
     transform: rotate(15deg) translateX(230px)  scale(1.5, 2.6) skew(220deg, -150deg) translateX(230px)
 }`
+
 sang thành dạng ma trận thế này
 
 `#object {
