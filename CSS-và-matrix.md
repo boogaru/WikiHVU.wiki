@@ -21,4 +21,4 @@ Ngắn gọn và pro hơn, nhưng cũng khó hiểu hơn nếu bạn không bi�
 #Nó đã được làm như thế nào
 Quy tắc ma trận trong CSS, thường ma trận 3d sẽ có dạng 3X3 nhưng vì là ma trận 2D nên sẽ có dạng như sau:
 
-![ma tran css](https://farm5.staticflickr.com/4508/37050424110_36360e8cd3_q.jpg)
+![ma tran css](https://flic.kr/p/Ys27gG)
