@@ -12,7 +12,12 @@ sang thành dạng ma trận thế này
 ```css
 #object {
     transform-origin: 0 0;
-
     transform: matrix(1.06, 1.84, 0.54, 2.8, 466px, 482px)
 }
 ```
+
+Ngắn gọn và pro hơn, nhưng cũng khó hiểu hơn nếu bạn không biết.
+
+#Nó đã được làm như thế nào
+Quy tắc ma trận trong CSS, thường ma trận 3d sẽ có dạng 3X3 nhưng vì là ma trận 2D nên sẽ có dạng như sau:
+![ma tran css](https://www.flickr.com/photos/128971592@N07/shares/0hm573)
