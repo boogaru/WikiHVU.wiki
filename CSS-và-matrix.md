@@ -20,4 +20,17 @@ Ngắn gọn và pro hơn, nhưng cũng khó hiểu hơn nếu bạn không bi�
 
 #Nó đã được làm như thế nào
 Quy tắc ma trận trong CSS, thường ma trận 3d sẽ có dạng 3X3 nhưng vì là ma trận 2D nên sẽ có dạng như sau:
+
 ![ma tran css](https://farm5.staticflickr.com/4508/37050424110_188ef7d6b8_o.png)
+
+nên CSS sẽ như sau:
+```css
+#transformedObject {
+     transform:  matrix(1, 2, 3, 4, 5, 6);
+}
+```
+Bằng phép nhân ma trận giữa ma trận transform và tọa độ của các điểm của block thì ta sẽ có được hình dạng sau transform của block.
+
+# Các ma trận thông dụng
+![ma tran](https://farm5.staticflickr.com/4501/37259516266_9516b151cb_b.jpg)
+
