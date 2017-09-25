@@ -34,3 +34,4 @@ Bằng phép nhân ma trận giữa ma trận transform và tọa độ của c�
 # Các ma trận thông dụng
 ![ma tran](https://farm5.staticflickr.com/4501/37259516266_9516b151cb_b.jpg)
 
+Nếu có nhiều biến đổi thì sẽ là tích các ma trận như xoay hệ tọa độ
