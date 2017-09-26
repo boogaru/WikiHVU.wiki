@@ -1,7 +1,7 @@
 Để giảm lượng code đáng kể, bên cạnh cách code chính quy, có những cách rút gọn khác.
 
 ## 1. Ternary operator (toán tử 3 ngôi)
-Rút gọn <p style="color: red">**`if...else`**</p> thành 1 dòng. Thay vì 
+Rút gọn <b style="color: red">**`if...else`**</b> thành 1 dòng. Thay vì 
 ```javascript
 const x = 100;
 let result;
