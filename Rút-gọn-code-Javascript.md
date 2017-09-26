@@ -195,3 +195,16 @@ const nums = [2 ,4 , 6, ...odd];
 const arr = [1, 2, 3, 4];
 const arr2 = [...arr];
 ```
+Còn với gọi hàm thì sao:
+Nếu có 1 hàm như sau:
+```javascript
+function sayHello(firstName, lastName, nickName){}
+```
+Và array chứa thông tin sẽ dùng làm tham số truyền vào:
+```javascript
+var names = ['Vu', 'Hiep', 'Ai'];
+```
+Để truyền tham số vào hàm thì cần làm như sau:
+```javascript
+sayHello(names[0], names[1], names[2])
+```
