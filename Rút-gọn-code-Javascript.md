@@ -30,3 +30,32 @@ Có thể rút ngắn thành:
 ```javascript
 const variable2 = variable1  || "";
 ```
+## 3. Khai báo biến
+Nên khai báo vào đầu function và gộp lại cho gọn
+```javascript
+let x,y,z = 3;
+```
+## 4. Bỏ qua toán tử so sánh bằng trong if
+```javascript
+if (isGuy) // nghĩa là nếu isGuy === true
+if (!isGuy) // nghĩa là nếu isGuy === false
+```
+## 5. Vòng lặp for
+thay vì :
+```javascript
+for (let i = 0; i < sampleArr.length; i++)
+```
+thành:
+```javascript
+for (let item in sampleArr)
+```
+
+# 6. Decimal base exponents
+Để biểu diễn số hàng triệu, hàng tỷ, thay vì viết một loạt số 0 thì ta có thể dùng kiểu số thực dấu phẩy động (float type). Thay vì
+```javascript
+for (let i = 0; i < 100000; i++) {}
+```
+thì ta viết
+```javascript
+for (let i = 0; i < 1e5; i++) {}
+```
