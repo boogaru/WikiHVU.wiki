@@ -1,4 +1,8 @@
 Để giảm lượng code đáng kể, bên cạnh cách code chính quy, có những cách rút gọn khác.
+```diff
++ this will be highlighted in green
+- this will be highlighted in red
+```
 
 ## 1. Ternary operator (toán tử 3 ngôi)
 Rút gọn <font color="red">`if...else`</font> thành 1 dòng. Thay vì 
