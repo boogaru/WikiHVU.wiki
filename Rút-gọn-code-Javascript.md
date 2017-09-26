@@ -16,8 +16,8 @@ thì
 const x = 100;
 const result = (x < 1000) ? "nhỏ hơn 1000" :  "lớn hơn hoặc bằng 1000";
 ```
-##2. Shorthand evaluate
-Khi gán giá trị của biến cho biến khác, chúng ta thường muốn đảm bảo giá trị biến đó không `null`, không `undefineded` hoặc rỗng, vì vậy cần phải viết một loạt điều kiện để ktra:
+## 2. Shorthand evaluate
+Khi gán giá trị của biến cho biến khác, chúng ta thường muốn đảm bảo giá trị biến đó không **`null`**, không **`undefineded`** hoặc rỗng, vì vậy cần phải viết một loạt điều kiện để ktra:
 ```javascript
 let variable2;
 if (variable1 !== null || variable1 !== undefined || variable1 !== '') {
