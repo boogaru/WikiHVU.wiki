@@ -59,3 +59,139 @@ thì ta viết
 ```javascript
 for (let i = 0; i < 1e5; i++) {}
 ```
+# 7. Object property
+ES cung cấp khả năng gán property cho object dễ dàng hơn. Nếu **Tên key trùng luôn tên biến** thì thay vì:
+```javascript
+const x = 1, y = 2;
+const obj = { x: x, y: y };
+```
+thì có thể viết:
+```javascript
+const x = 1, y = 2;
+const obj = { x, y };
+```
+
+# 8. Rút gọn khai báo function
+Khai báo function kiểu cũ thì dễ gọi và dễ viết, nhưng sẽ trở nên rắc rối khi nằm chung với những lời gọi hàm khác. Ví dụ, thay vì:
+```javascript
+function sayHello(name) {
+  console.log('Hello', name);
+}
+
+setTimeout(function() {
+  console.log('Loaded')
+}, 2000);
+
+list.forEach(function(item) {
+  console.log(item);
+});
+```
+Có thể dùng cú pháp **arrow** để khai báo function:
+```javascript
+sayHello = name => console.log('Hello', name);
+
+setTimeout(() => console.log('Loaded'), 2000);
+
+list.forEach(item => console.log(item));
+```
+
+## 9. Implicit return
+Thường ta dùng **return** để trả về kết quả cuối cùng của function. Tuy nhiên trong **arrow function** thì việc return kết quả là implicit:
+Thay vì:
+```javascript
+function getValue(ratio) {
+  return ratio * 6.9;
+}
+```
+Có thể ngắn gọn hơn:
+```javascript
+getValue = ratio => ratio * 6.9
+```
+
+## 10. Giá trị default cho params của function
+Có thể dùng **if** để gán giá trị default cho params của function trong trường hợp cần thiết. Tuy nhiên từ ES6, ta có thể gán giát trị default cho params ngay khi khai báo hàm. Thay vì:
+```javascript
+function getValue(a, b, c) {
+  if (a === undefined)
+    a = 3;
+  if (b === undefined)
+    b = 4;
+  return a * b + c;
+}
+```
+thành :
+```javascript
+getValue = (a, b = 3, c = 4 ) => (a * b + c);
+```
+
+## 11. Template literals
+Mệt mỏi vì dùng toán tử **+** để cộng biến chuỗi. Từ ES6 trở đi, ta có giải pháp khác ngắn gọi hơn và trực quan hơn bằng cách sử dụng **${}** trong cặp nháy backtick ``:
+Thay vì :
+```javascript
+const welcome = 'You have logged in as ' + first + ' ' + last + '.';
+```
+Thay bằng:
+```javascript
+const welcome = `You have logged in as ${first} ${last} .`;
+```
+
+## 12. Destructuring assignment
+Nếu đã làm việc với các framework js, ta sẽ ko lạ ji việc truyền các data dưới dạng object giữa các component với nhau. Khi data object được truyền tới nơi thì ta cần **unpack** nó
+Thay vì:
+```javascript
+const action = require('lib/action')
+const service = require('lib/service')
+
+const form = this.props.form;
+const errors = this.props.errors;
+const entity = this.props.entity;
+const controller = this.props.controller;
+const component = this.props.component;
+```
+Thì rút gọn thành:
+```javascript
+import { action, service } from 'lib';
+
+const { form, errors, entity, controller, component } = this.props;
+```
+## 13. Multi-line string
+Để gán giá trị cho một chuỗi nhiều dòng, thay vì:
+```javascript
+const lorem = 'Lorem ipsum dolor sit amet, consectetur\n\t'
+    + 'adipisicing elit, sed do eiusmod tempor incididunt\n\t'
+    + 'ut labore et dolore magna aliqua. Ut enim ad minim\n\t'
+    + 'veniam, quis nostrud exercitation ullamco laboris\n\t'
+    + 'nisi ut aliquip ex ea commodo consequat. Duis aute\n\t'
+    + 'irure dolor in reprehenderit in voluptate velit esse.\n\t'
+```
+Đơn giản ta wrap tất cả text trong cặp backtick ``
+```javascript
+const lorem = `Lorem ipsum dolor sit amet, consectetur
+    adipisicing elit, sed do eiusmod tempor incididunt
+    ut labore et dolore magna aliqua. Ut enim ad minim
+    veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat. Duis aute
+    irure dolor in reprehenderit in voluptate velit esse.`
+```
+## 14. Spread operator
+Trong ES6 có spread operator. Nó cho phép chuyển đổi một chuỗi thành  nhiều argument (trong trường hợp gọi với hàm) hoặc thành  nhiều phần tử (cho array). Thêm vào nữa là nó cũng cho phép làm nhiệm vụ destructure. Operator này có syntax là 3 dấu chấm
+Thay vì:
+```javascript
+// joining arrays
+const odd = [1, 3, 5];
+const nums = [2 ,4 , 6].concat(odd);
+
+// cloning arrays
+const arr = [1, 2, 3, 4];
+const arr2 = arr.slice()
+```
+Ngắn gọn hơn:
+```javascript
+// joining arrays
+const odd = [1, 3, 5 ];
+const nums = [2 ,4 , 6, ...odd];
+
+// cloning arrays
+const arr = [1, 2, 3, 4];
+const arr2 = [...arr];
+```
