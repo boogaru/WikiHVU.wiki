@@ -208,3 +208,14 @@ var names = ['Vu', 'Hiep', 'Ai'];
 ```javascript
 sayHello(names[0], names[1], names[2])
 ```
+Hoặc có cách khác nếu không biết rõ biến **names** dài bao nhiêu với **function.prototype.apply**
+```javascript
+sayhello.apply(null, names)
+```
+Với ES6, có thể áp dụng **spread operator** như sau :
+```javascript
+sayhello(...names)
+```
+
+## 15. Ràng buộc params
+
