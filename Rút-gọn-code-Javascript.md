@@ -218,4 +218,45 @@ sayhello(...names)
 ```
 
 ## 15. Ràng buộc params
+Mặc định thì Javascript sẽ set parameters là **undefined** nếu không có value được truyền vào function. Ở một số ngôn ngữ khác, nó ném ra exception hoặc warning nếu không truyền đủ params. Để làm điều tương tự với javascript thì ta có thể xét ràng buộc :
+```javascript
+function sample(param1) {
+  if (param1 === undefined) {
+     throw new Error('Thiếu tham số!');
+  } 
+  return param1;
+}
+```
+Hoặc viết ngắn gọn hơn bằng cách dùng **Mandatory parameter**
+```javascript
+mandatory = () => { throw new Error('Thiếu tham số!'); }
 
+sample = (param1 = mandatory()) => param1
+```
+
+## 16. Array.find
+Với javascript thuần, ta sẽ phải dùng vòng lặp for lặp qua từng phần tử để ktra điều kiện tìm kiếm. Tuy nhiên, với ES6, function **find** của array sẽ làm ngắn gọn hơn
+Ví dụ, thông thường thì:
+```javascript
+const employees = [
+  { name: 'Emp A', age: 25 },
+  { name: 'Emp B', age: 28 },
+  { name: 'Emp C', age: 35 }
+]
+
+function findEmp(name) {
+  for(let i = 0; i<employees.length; ++i) {
+    if(employees[i].name === name) {
+      return employees[i];
+    }
+  }
+}
+
+const name = 'Emp A'
+emp = findEmp(name)
+```
+Thì sẽ ngắn gọn hơn :
+```javascript
+const name = 'Emp A'
+emp = employees.find(item => item.name === name)
+```
