@@ -260,3 +260,11 @@ Thì sẽ ngắn gọn hơn :
 const name = 'Emp A'
 emp = employees.find(item => item.name === name)
 ```
+
+## 17. Toán tử bitwise NOT Double
+Double bitwise NOT (2 lần phủ định) có thể dùng thay thế cho hàm làm tròn xuống **Math.floor()**
+Ví dụ:
+```javascript
+Math.floor(6.9) === 6 //trả về true
+~~6.9 === 6 //trả về true
+```
