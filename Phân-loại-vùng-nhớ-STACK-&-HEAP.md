@@ -70,12 +70,48 @@ Thêm vào phần tử có giá trị là 3
  --------------------------------
 ```
 Thêm vào phần tử có giá trị 9
-
+```c
  --------------------------------
 |   4   7   2   5   3   9
  --------------------------------
+```
 Lấy một phần tử ra khỏi stack
-
+```c
  --------------------------------
 |   4   7   2   5   3
  --------------------------------
+```
+### Call Stack segment
+Call stack segment cũng hoạt động dựa trên cơ chế tổ chức dữ liệu như stack. Khi bắt gặp một dòng lệnh khai báo biến, nếu biến đó là biến cục bộ hoặc tham số hàm, nó sẽ được cấp phát tại địa chỉ lớn nhất hiện tại trên Stack. Khi một biến cục bộ hoặc tham số của hàm ra khỏi phạm vi khối lệnh, nó sẽ được đưa ra khỏi Stack.
+
+Để kiểm chứng điều này, các bạn có thể chạy thử đoạn chương trình sau:
+```c++
+int main()
+{
+	int n1, n2, n3, n4, n5;
+	
+	cout << "Address of " << &n1 << endl;
+	cout << "Address of " << &n2 << endl;
+	cout << "Address of " << &n3 << endl;
+	cout << "Address of " << &n4 << endl;
+	cout << "Address of " << &n5 << endl;
+	
+	return 0;
+}
+```
+Đoạn chương trình này khai báo lần lượt 5 biến cục bộ liên tiếp nhau. Nếu trong trường hợp tại thời điểm khai báo, chỉ có chương trình này được CPU xử lý, chúng ta sẽ thấy địa chỉ của 5 biến cục bộ này có địa chỉ liên tiếp nhau.
+![](https://github.com/nguyenchiemminhvu/CPP-Tutorial/blob/master/8-con-tro/8-10-cac-phan-vung-tren-bo-nho-ao/3.png?raw=true)
+
+Địa chỉ sau cách địa chỉ trước đó đúng bằng kích thước của kiểu dữ liệu int.
+
+Như vậy, lần lượt biến n1 n2 n3 n4 và n5 được cấp phát tại những địa chỉ tiếp theo (từ thấp đến cao) trên phân vùng Stack, và khi ra khỏi hàm main, lần lượt biến n5 n4 n3 n2 và n1 sẽ bị đưa ra khỏi Stack.
+
+### Stack overflow
+Phân vùng Stack có kích thước khá hạn chế. Trên hệ điều hành Windows mà mình đang sử dụng, Call Stack chỉ có kích thước khoảng 1MB. Nếu chúng ta cố gắng cho chương trình cấp phát vùng nhớ trên Stack vượt quá kích thước của Stack, chúng ta gọi đó là hiện tượng tràn bộ nhớ phân vùng Stack (Stack overflow).
+
+### Một số ưu và nhược điểm có thể nhận thấy khi sử dụng phân vùng Stack
+* Việc cấp phát bộ nhớ trên Call Stack khá nhanh.
+* Nhìn vào mã nguồn chương trình, chúng ta có thể biết được thời điểm cấp phát và hủy vùng nhớ của biến trên Stack.
+* Kích thước vùng nhớ cấp phát trên phân vùng Stack phải được khai báo rõ ràng trước khi biên dịch.
+* Vùng nhớ trên phân vùng Stack có thể được truy cập trực tiếp thông qua định danh.
+* Kích thước của phân vùng Stack khá hạn chế.
