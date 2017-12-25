@@ -73,9 +73,9 @@ trong đó :
 
 ```Javascript
 var promise = new Promise(function(resolve, reject){
-    resolve('Success');
+    resolve('Success'); // tương đương return Promise.resolve('Success')
     // OR
-    reject('Error');
+    reject('Error'); // tương đương return Promise.reject('Error')
 });
  
  
@@ -162,3 +162,74 @@ Lưu ý nếu promise bị từ chối và hàm then() không có callback để
 # 3. Await/Async
 - Khi một hàm async được gọi, nó sẽ trả về một Promise. Khi hàm async trả về một giá trị, Promise sẽ được giải quyết(resolved) với các giá trị được trả về. Khi hàm async ném ra một ngoại lệ hoặc một số giá trị, Promise sẽ bị từ chối(rejected) với giá trị được ném ra.
 - Hàm async có thể chứa một biểu thức await, mà tạm dừng việc thực hiện các hàm async và chờ đợi cho các giải quyết promised thông qua, sau đó tiếp tục thực hiện hàm async và trả về giá trị được giải quyết. Await chỉ được thự hiện bên trong async
+```javascript
+// cách 1: 
+    function getJSON() {
+
+        // To make the function blocking we manually create a Promise.
+        return new Promise( function(resolve) {
+            axios.get('https://tutorialzine.com/misc/files/example.json')
+                .then( function(json) {
+
+                    // The data from the request is available in a .then block
+                    // We return the result using resolve.
+                    resolve(json);
+                });
+        });
+    }
+    // cách 2:
+    // Async/Await approach
+
+    // The async keyword will automatically create a new Promise and return it.
+    async function getJSONAsync() {
+
+        // The await keyword saves us from having to write a .then() block.
+        let json = await axios.get('https://tutorialzine.com/misc/files/example.json');
+
+        // The result of the GET request is available in the json variable.
+        // We return it just like in a regular synchronous function.
+        return json;
+    }
+```
+Để tránh nhiều promise phải đợi nhau thì dùng Promise.all
+```javascript
+  async  function  getABC () {
+      let A = await getValueA(); // getValueA takes 2 second to finish
+      let B = await getValueB(); // getValueB takes 4 second to finish
+      let C = await getValueC(); // getValueC takes 3 second to finish
+
+      return A*B*C;
+    }
+```
+Để gọi hàm async:
+```javascript
+getJSONAsync().then( function(result) {
+        // Do something with result.
+    });
+```
+Có thể bắt lỗi bằng try catch trực tiếp
+```
+async function doSomethingAsync(){
+        try {
+            // This async call may fail.
+            let result = await someAsyncCall();
+        }
+        catch(error) {
+            // If it does we will catch the error here.
+        }  
+    }
+```
+Hoặc bắt lỗi như promise
+```javascript
+ // Async function without a try/catch block.
+    async function doSomethingAsync(){
+        // This async call may fail.
+        let result = await someAsyncCall();
+        return result;  
+    }
+
+    // We catch the error upon calling the function.
+    doSomethingAsync().
+        .then(successHandler)
+        .catch(errorHandler);
+```
