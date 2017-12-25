@@ -64,3 +64,101 @@ var promise = new Promise(function(resolve, reject)){
 
 )};
 ```
+trong đó :
+- **Resolve** là hàm callback xử lý cho hành động thành công.
+- **Reject** là một hàm callback xử lý cho hành động thất bại.
+
+### Thenable trong Promise
+**Thenable** là một phương thức ghi nhận kết quả của trạng thái (thành công hoặc thất bại) mà ta khai báo ở *Reject* và *Resolve*. Nó có hai thanh số truyền vào là 2 callback function. Tham số thứ nhất xử lý cho Resolve và tham số thứ 2 xử lý cho Reject.
+
+```Javascript
+var promise = new Promise(function(resolve, reject){
+    resolve('Success');
+    // OR
+    reject('Error');
+});
+ 
+ 
+promise.then(
+        function(success){
+            // Success
+        }, 
+        function(error){
+            // Error
+        }
+);
+```
+
+## Ví dụ Promise
+```javascript
+if (window.Promise) {
+  console.log('Promise found');
+
+  var promise = new Promise(function(resolve, reject) {
+    var request = new XMLHttpRequest();
+
+    request.open('GET', 'http://api.icndb.com/jokes/random');
+    request.onload = function() {
+      if (request.status == 200) {
+        resolve(request.response); // we got data here, so resolve the Promise
+      } else {
+        reject(Error(request.statusText)); // status is not 200 OK, so reject
+      }
+    };
+
+    request.onerror = function() {
+      reject(Error('Error fetching data.')); // error occurred, reject the  Promise
+    };
+
+    request.send(); //send the request
+  });
+
+  console.log('Asynchronous request made.');
+
+  promise.then(function(data) {
+    console.log('Got data! Promise fulfilled.');
+    document.getElementsByTagName('body')[0].textContent = JSON.parse(data).value.joke;
+  }, function(error) {
+    console.log('Promise rejected.');
+    console.log(error.message);
+  });
+} else {
+  console.log('Promise not available');
+}
+```
+Ở đoạn code phía trên, phần khởi tạo **Promise** chứa các code bất đồng bộ dùng cho việc lấy dữ liệu từ web service thông qua API. Khi có response trả về (JSON string), nội dung của response sẽ được truyền và xử lý bởi hàm **resolve()**. Nếu có bất kỳ lỗi nào xảy ra, hàm **reject()** sẽ được gọi với input là đối tượng **Error**.
+Làm sao biết khi nào dữ liệu sẵn sàng cho việc sử dụng. Hàm **Promise.then()** sẽ giải quyết nó. Hàm **then** dùng 2 tham số với ý nghĩa: một callback thành công và một callback thất bại. Các callback này sẽ được gọi khi **Promise** được xywr lý xong xuôi(thành công hoặc thất bại). Nếu gặp lỗi, callback thất bại được gọi. Bất kể thứ gì ta truyền vào **reject()** sẽ được truyền như một tham số đến callback này.
+
+## Nối nhiều Promise
+Sẽ có nhiều lúc ta muốn nối các promises với nhau. Ví dụ, bạn có thể có nhiều thao tác bất đồng bộ cần xử lý. Khi một thao tác trả về dữ liệu, bạn sẽ bắt đầu một xử lý bất đồng bộ khác sử dụng một phần dữ liệu từ thao tác trước đó, và cứ tiếp tục như vậy. Promise hỗ trợ việc nối các promise với nhau
+```javascript
+function getPromise(url) {
+  // trả về một Promise ở ddây
+  // gửi một request lấy dữ liệu từ một url (request bất đồng bộ)
+  // sau khi lấy về kết quả, xử lý promise với dữ liệu nhận được
+}
+
+var promise = getPromise('some url here');
+
+promise.then(function(result) {
+  //chúng ta có dữ liệu của url 'some url here' ở đây
+  return getPromise(result); //và trả về một promise khác
+}).then(function(result) {
+  //ở đây chứa kết quả promise vừa trả về ở trên và logic để xử lý dữ liệu cuối cùng
+});
+```
+Lưu ý: khi một giá trị thong thườn được trả về trong hàm then() đầu tiên, hàm then() thứ hai sẽ thự hiện với giá trị đó. Nhưng nếu bạn trả về 1 promise ở hàm then() thứ nhất, thì hàm then() thứ hai sẽ chờ và chỉ được gọi cho đến khi promise ở hàm then() thứ nhất thực hiện xong xuôi.
+
+## Xử lý lỗi
+Hàm then() sẽ nhận 2 callback làm tham số. Hàm callback thứ 2 sẽ được gọi khi promise bị từ chối. Tuy nhiên chúng ta cũng có một cách khác, sử dụng hàm tên catch()
+```promise.then(function(result) {
+  console.log('Got data!', result);
+}).catch(function(error) {
+  console.log('Error occurred!', error);
+});
+```
+Lưu ý nếu promise bị từ chối và hàm then() không có callback để xử lý việc này, xử lý sẽ được chuyển đến hàm xử lý lỗi của hàm then() tiếp theo hoặc hàm catch() tiếp theo. Ngoài việc dùng để xử lý promise bị lỗi, hàm callback trong catch() cũng được gọi khi có bất kỳ exception nào được bắn ra từ callback của hàm khởi tạo Promise. Vì thế bạn có thể dùng catch() cho việc lưu log. Chú ý rằng chúng ta có thể dùng try...catch để xử lý lỗi, nhưng điều đó là không cần thiết khi sử dụng Promise, vì bất kỳ exception nào cũng luôn được xử lý bởi hàm catch().
+
+# 3. Await/Async
+- Khi một hàm async được gọi, nó sẽ trả về một Promise. Khi hàm async trả về một giá trị, Promise sẽ được giải quyết(resolved) với các giá trị được trả về. Khi hàm async ném ra một ngoại lệ hoặc một số giá trị, Promise sẽ bị từ chối(rejected) với giá trị được ném ra.
+- Hàm async có thể chứa một biểu thức await, mà tạm dừng việc thực hiện các hàm async và chờ đợi cho các giải quyết promised thông qua, sau đó tiếp tục thực hiện hàm async và trả về giá trị được giải quyết. Await chỉ được thự hiện bên trong async
