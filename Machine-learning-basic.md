@@ -1,11 +1,7 @@
-
-***
-Khái niệm
+# Khái niệm
 Thực chất thì tới thời điểm hiện tại, vẫn chưa có một định nghĩa thống nhất cho ML, nhưng đa phần khi tìm tài liệu trên mạng, chúng ta sẽ thấy định nghĩa về machine learning như thế này:
 
-
-***
-Machine learning is the subfield of computer science that gives computers the ability to learn without being explicitly programmed."
+> Machine learning is the subfield of computer science that gives computers the ability to learn without being explicitly programmed."
 
 Định nghĩa này do Arthur Samuel đưa ra năm 1959, tạm dịch là "Maching learning là một ngành học thuộc khoa học máy tính, giúp máy tính có khả năng tự học mà không phải lập trình một cách rõ ràng"
 
